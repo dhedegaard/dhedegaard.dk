@@ -10,7 +10,7 @@ export function Avatar({ src }: AvatarProps) {
     <div className="relative aspect-square w-full">
       <Image
         className="rounded-full object-cover"
-        priority
+        preload
         src={src}
         crossOrigin="anonymous"
         alt={SITE_NAME}
