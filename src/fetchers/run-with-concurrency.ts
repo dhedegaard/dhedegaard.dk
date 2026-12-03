@@ -8,6 +8,9 @@ export const runWithConcurrency = async <T>(
   limit: number,
   deadline?: number
 ): Promise<PromiseSettledResult<T>[]> => {
+  if (!Number.isInteger(limit) || limit < 1) {
+    throw new RangeError('Concurrency limit must be a positive integer')
+  }
   const results: (PromiseSettledResult<T> | undefined)[] = tasks.map(() => undefined)
   const deadlineController = new AbortController()
   let next = 0

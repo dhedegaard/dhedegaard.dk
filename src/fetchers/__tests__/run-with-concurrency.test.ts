@@ -13,6 +13,15 @@ const after = <T>(ms: number, value: T) =>
   })
 
 describe('runWithConcurrency', () => {
+  it.each([0, -1, 1.5, Number.NaN, Number.POSITIVE_INFINITY])(
+    'rejects an invalid concurrency limit (%s)',
+    async (limit) => {
+      await expect(runWithConcurrency([], limit)).rejects.toThrow(
+        'Concurrency limit must be a positive integer'
+      )
+    }
+  )
+
   it('never runs more than the limit at once', async () => {
     let running = 0
     let most = 0
